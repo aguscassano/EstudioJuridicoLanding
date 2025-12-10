@@ -42,9 +42,14 @@ body {
 
 /* Hero Section (Imagen de fondo) */
 .hero-section {
-    height: 90vh; /* Ocupa casi toda la pantalla */
+    height: 100vh; /* Ocupa casi toda la pantalla */
     background: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
     position: relative;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    background-attachment: scroll;
+    padding-top: 80px;
 }
 
 /* Capa oscura sobre la imagen para que se lea el texto */
