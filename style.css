@@ -1,3 +1,9 @@
+body, html {
+    overflow-x: hidden; 
+    width: 100%;
+    position: relative;
+}
+
 /* Variables de Color */
 :root {
     --dark-blue: #0f172a; /* Azul muy oscuro, casi negro */
