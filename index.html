@@ -225,5 +225,35 @@
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            
+            // 1. Cerrar menú al hacer clic afuera (en cualquier parte de la pantalla)
+            document.addEventListener('click', function(event) {
+                const isClickInsideMenu = navbarCollapse.contains(event.target);
+                const isClickOnButton = navbarToggler.contains(event.target);
+
+                // Si el menú está abierto ('show'), y el clic NO fue en el menú ni en el botón
+                if (navbarCollapse.classList.contains('show') && !isClickInsideMenu && !isClickOnButton) {
+                    const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                    bsCollapse.hide();
+                }
+            });
+
+            // 2. Cerrar menú al hacer clic en un enlace (vital para navegación One-Page)
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
