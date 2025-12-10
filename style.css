@@ -1,0 +1,119 @@
+/* Variables de Color */
+:root {
+    --dark-blue: #0f172a; /* Azul muy oscuro, casi negro */
+    --gold: #c5a059;      /* Dorado sobrio */
+    --text-dark: #333333;
+}
+
+/* Tipografías */
+body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif; /* Típica de abogados/diarios */
+}
+
+/* Utilidades de Color */
+.bg-dark-blue { background-color: var(--dark-blue) !important; }
+.text-gold { color: var(--gold) !important; }
+.bg-gold { background-color: var(--gold) !important; }
+
+/* Botones Personalizados */
+.btn-gold {
+    background-color: var(--gold);
+    color: #fff;
+    border: 1px solid var(--gold);
+    transition: all 0.3s;
+}
+
+.btn-gold:hover {
+    background-color: #b08d4b;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Hero Section (Imagen de fondo) */
+.hero-section {
+    height: 90vh; /* Ocupa casi toda la pantalla */
+    background: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+    position: relative;
+}
+
+/* Capa oscura sobre la imagen para que se lea el texto */
+.hero-section .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.75); /* Azul oscuro con transparencia */
+}
+
+/* Servicios Cards */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+}
+
+.icon-box {
+    width: 80px;
+    height: 80px;
+}
+
+/* Separador decorativo */
+.separator {
+    width: 60px;
+    height: 3px;
+    margin-top: 15px;
+}
+
+/* Botón Flotante WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.whatsapp-float:hover {
+    background-color: #20ba5a;
+    transform: scale(1.1);
+    color: #fff;
+}
+
+/* Estilos para el Formulario */
+.form-floating > .form-control:focus,
+.form-floating > .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.25); /* Sombra dorada suave */
+}
+
+.map-container iframe {
+    filter: grayscale(20%); /* Desatura un poco el mapa para que se vea más serio */
+    transition: filter 0.3s;
+}
+
+.map-container:hover iframe {
+    filter: grayscale(0%); /* Vuelve a color al pasar el mouse */
+}
